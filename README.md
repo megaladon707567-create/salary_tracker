@@ -32,7 +32,7 @@ npm.cmd run dev
 
 ## Демо-версия
 
-Демо: https://megaladon707567-create.github.io/tracker-salary/
+Демо: https://megaladon707567-create.github.io/salary_tracker/
 
 Работает без сервера: данные вымышленные, изменения хранятся в браузере посетителя. Входа, писем и экспорта в ней нет. GitHub собирает её при каждой отправке в `main` (`.github/workflows/pages.yml`). Собрать локально в `dist-demo`: `npm.cmd run build:demo`.
 
