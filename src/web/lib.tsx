@@ -35,7 +35,11 @@ export class RequestError extends Error {
 let onUnauthorized = () => {};
 export const setUnauthorizedHandler = (fn: () => void) => { onUnauthorized = fn; };
 
+/** Демо-версия для GitHub Pages работает без сервера; в обычную сборку её код не попадает. */
+export const DEMO = import.meta.env.MODE === 'demo';
+
 export async function api<T = void>(method: string, path: string, body?: unknown, key?: string): Promise<T> {
+  if (import.meta.env.MODE === 'demo') return (await import('./demo.ts')).demoApi(method, path, body) as Promise<T>;
   let res: Response;
   try {
     res = await fetch('/api/v1' + path, {

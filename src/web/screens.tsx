@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
-  api, Dialog, Field, fetchAll, FormError, Loading, Money, showDate, Title, useLoad, useSubmit,
+  api, DEMO, Dialog, Field, fetchAll, FormError, Loading, Money, showDate, Title, useLoad, useSubmit,
   type Employer, type Me, type Overview, type TermsRow,
 } from './lib.tsx';
 import { ConfirmButton, ExpectedItem, useDialogs } from './payments.tsx';
@@ -282,17 +282,17 @@ export function SettingsScreen({ me, onChange, onLogout }: { me: Me; onChange: (
           <div className="row"><button className="primary" disabled={save.busy}>Сохранить</button><span role="status">{saved ? 'Сохранено' : ''}</span></div>
         </form>
       </section>
-      <section className="panel" aria-label="Экспорт">
+      {!DEMO && <section className="panel" aria-label="Экспорт">
         <h2>Экспорт</h2>
         <p>Все условия и выплаты в одном файле CSV.</p>
         <div><a href="/api/v1/export.csv" download="salary-tracker.csv">Скачать CSV</a></div>
-      </section>
-      <section className="panel" aria-label="Аккаунт">
+      </section>}
+      {!DEMO && <section className="panel" aria-label="Аккаунт">
         <h2>Аккаунт</h2>
         <p>{me.email}</p>
         <FormError error={logout.error} />
         <div className="row"><button disabled={logout.busy} onClick={() => void logout.submit()}>Выйти</button><button className="danger" onClick={() => setDeleting(true)}>Удалить аккаунт</button></div>
-      </section>
+      </section>}
       {deleting && <DeleteDialog email={me.email} onClose={() => setDeleting(false)} onDeleted={onLogout} />}
     </>
   );

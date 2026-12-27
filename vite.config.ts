@@ -1,6 +1,8 @@
 import { defineConfig } from 'vite';
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   root: 'src/web',
-  build: { outDir: '../../dist', emptyOutDir: true },
-});
+  // GitHub Pages открывает демо из подпапки, поэтому пути относительные.
+  base: mode === 'demo' ? './' : '/',
+  build: { outDir: mode === 'demo' ? '../../dist-demo' : '../../dist', emptyOutDir: true },
+}));

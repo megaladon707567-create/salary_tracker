@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "node scripts/dev.ts",
     "build": "tsc && vite build",
+    "build:demo": "vite build --mode demo",
     "start:api": "node src/server/main.ts",
     "start:worker": "node src/server/worker.ts",
     "purge-deleted": "node scripts/purge-deleted.ts",

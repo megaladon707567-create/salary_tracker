@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { todayIn } from '../shared/calc.ts';
-import { api, HiddenSums, Loading, RequestError, setUnauthorizedHandler, usePersisted, type Me } from './lib.tsx';
+import { api, DEMO, HiddenSums, Loading, RequestError, setUnauthorizedHandler, usePersisted, type Me } from './lib.tsx';
 import { PaymentsScreen } from './payments.tsx';
 import { EmployerScreen, EmployersScreen, LoginScreen, OnboardingScreen, OverviewScreen, SettingsScreen } from './screens.tsx';
 import './styles.css';
@@ -63,6 +63,7 @@ function App() {
             </div>
           </div>
         </header>
+        {DEMO && <p className="demo">Демо-версия. Данные вымышленные, ваши изменения хранятся только в этом браузере, письма не отправляются.</p>}
         <main className={me ? '' : 'narrow'}>
           {me === undefined ? <Loading error={error} retry={() => void load()} />
             : me === null ? <LoginScreen onLogin={load} />
